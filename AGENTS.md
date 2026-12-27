@@ -65,12 +65,7 @@ Transform tasks into verifiable goals:
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
 
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
+For multi-step tasks, know how you'll verify each step before you take it.
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
@@ -82,7 +77,7 @@ After making changes:
  
 - Don't summarize what you changed file-by-file unless asked.
 - Don't restate the task back in prose form.
-- Don't pad with "This approach ensures...", "Note that...", "Feel free to..."
+- Skip filler and sign-offs; every sentence should carry information.
 
 Do surface:
  
