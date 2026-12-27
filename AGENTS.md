@@ -86,6 +86,10 @@ Do surface:
 - Anything that needs a follow-up decision or has a known limitation.
 - Deviations from the plan, if any occurred.
 
+# Commits
+
+Never add `Co-Authored-By` trailers or other AI attribution lines (e.g., "Generated with ...") to commit messages or PR descriptions.
+
 ---
 
 **These guidelines are working if:** diffs contain only what was asked for, clarifying questions
