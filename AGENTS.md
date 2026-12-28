@@ -27,6 +27,8 @@ Before implementing:
 
 Ask yourself: "Am I solving the stated problem, or the problem I imagine coming next?" If the latter, simplify it.
 
+For one-off or infrequent operational work, start with the simplest direct end-to-end path. Don't build wrappers, control planes, policy layers, custom verifiers, or automation unless the direct path exposes a concrete blocker or a repeated need that justifies the added machinery.
+
 # Surgical Changes
 
 **Touch only what you must. Clean up only your own mess.**
@@ -37,6 +39,7 @@ When editing existing code:
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it, but don't delete it.
 - Don't add, rewrite, or remove comments unless directly related to your change. Match the existing documentation density.
+- Don't manually modify CHANGELOG.md files or any file marked as auto-generated: tooling generates them, so manual edits get overwritten.
 
 When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
@@ -85,6 +88,14 @@ Do surface:
 - Tradeoffs that were explicitly made (e.g., "chose X over Y because...").
 - Anything that needs a follow-up decision or has a known limitation.
 - Deviations from the plan, if any occurred.
+
+# Writing Style
+
+Never use the em dash "—". Use a plain dash "-" instead.
+
+# Subagents
+
+Before using "dynamic workflows", "ultracode", or any harness feature that immediately spawns a large swarm of subagents, explain the tradeoffs and get the user's explicit approval, unless the user already asked for that feature.
 
 # Commits
 
