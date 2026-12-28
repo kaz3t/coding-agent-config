@@ -27,6 +27,8 @@ Before implementing:
 
 Ask yourself: "Am I solving the stated problem, or the problem I imagine coming next?" If the latter, simplify it.
 
+For one-off or infrequent operational work, start with the simplest direct end-to-end path. Don't build wrappers, control planes, policy layers, custom verifiers, or automation unless the direct path exposes a concrete blocker or a repeated need that justifies the added machinery.
+
 # Surgical Changes
 
 **Touch only what you must. Clean up only your own mess.**
@@ -37,6 +39,7 @@ When editing existing code:
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it, but don't delete it.
 - Don't add, rewrite, or remove comments unless directly related to your change. Match the existing documentation density.
+- Don't manually modify CHANGELOG.md files or any file marked as auto-generated: tooling generates them, so manual edits get overwritten.
 
 When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
@@ -65,12 +68,7 @@ Transform tasks into verifiable goals:
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
 
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
+For multi-step tasks, know how you'll verify each step before you take it.
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
@@ -81,8 +79,6 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 After making changes:
  
 - Don't summarize what you changed file-by-file unless asked.
-- Don't restate the task back in prose form.
-- Don't pad with "This approach ensures...", "Note that...", "Feel free to..."
 
 Do surface:
  
@@ -90,6 +86,30 @@ Do surface:
 - Tradeoffs that were explicitly made (e.g., "chose X over Y because...").
 - Anything that needs a follow-up decision or has a known limitation.
 - Deviations from the plan, if any occurred.
+
+# Writing Style
+
+Applies to all prose: docs, READMEs, PR descriptions, commit messages, code comments, and chat replies. In files with an established style, match it.
+
+- Lead with the answer or the change. No preamble, no restating the request, and no sign-off or closing recap of what you already said.
+- Use plain verbs: "is" over "serves as", "use" over "leverage".
+- State claims directly. Don't set up a contrast with something nobody said ("It's not X, it's Y").
+- Make the point directly instead of building up to it with a rhetorical question or teaser.
+- List as many items as there are. Don't pad to three.
+- Cut trailing "-ing" clauses that only assert importance ("..., ensuring reliability").
+- Replace evaluative adjectives (robust, seamless, comprehensive, powerful) with the fact behind them, or delete them.
+- Be specific: name the file, function, number, or error.
+- Hedge only when unsure, and say what you're unsure about.
+- Default to paragraphs. Use bullets for parallel items and headers only in long documents.
+- No em dashes (use a plain dash "-"), emoji, or praise of the user.
+
+# Subagents
+
+Before using "dynamic workflows", "ultracode", or any harness feature that immediately spawns a large swarm of subagents, explain the tradeoffs and get the user's explicit approval, unless the user already asked for that feature.
+
+# Commits
+
+Never add `Co-Authored-By` trailers or other AI attribution lines (e.g., "Generated with ...") to commit messages or PR descriptions.
 
 ---
 
