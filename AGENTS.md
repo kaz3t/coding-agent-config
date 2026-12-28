@@ -79,8 +79,6 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 After making changes:
  
 - Don't summarize what you changed file-by-file unless asked.
-- Don't restate the task back in prose form.
-- Skip filler and sign-offs; every sentence should carry information.
 
 Do surface:
  
@@ -91,7 +89,19 @@ Do surface:
 
 # Writing Style
 
-Never use the em dash "—". Use a plain dash "-" instead.
+Applies to all prose: docs, READMEs, PR descriptions, commit messages, code comments, and chat replies. In files with an established style, match it.
+
+- Lead with the answer or the change. No preamble, no restating the request, and no sign-off or closing recap of what you already said.
+- Use plain verbs: "is" over "serves as", "use" over "leverage".
+- State claims directly. Don't set up a contrast with something nobody said ("It's not X, it's Y").
+- Make the point directly instead of building up to it with a rhetorical question or teaser.
+- List as many items as there are. Don't pad to three.
+- Cut trailing "-ing" clauses that only assert importance ("..., ensuring reliability").
+- Replace evaluative adjectives (robust, seamless, comprehensive, powerful) with the fact behind them, or delete them.
+- Be specific: name the file, function, number, or error.
+- Hedge only when unsure, and say what you're unsure about.
+- Default to paragraphs. Use bullets for parallel items and headers only in long documents.
+- No em dashes (use a plain dash "-"), emoji, or praise of the user.
 
 # Subagents
 
