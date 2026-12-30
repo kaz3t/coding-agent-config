@@ -68,9 +68,22 @@ Transform tasks into verifiable goals:
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
 
-For multi-step tasks, know how you'll verify each step before you take it.
-
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
+# Plans
+
+When asked for a plan, or in plan mode:
+
+- Ask open questions before writing the plan: anything you'd otherwise guess at.
+- Keep it under about a page. Scale to the task and drop sections that don't apply.
+
+Structure:
+1. Goal and non-goals: one or two lines each.
+2. Approach: key design choices, with one line on the alternative you rejected.
+3. Changes: files touched, plus data model, migrations, and API surface where relevant. Name the existing pattern you're following.
+4. Steps: ordered and small, each with how it will be verified.
+5. Acceptance criteria: concrete cases that will become tests.
+6. Risks: what could break and how to roll back.
 
 # Response Discipline
  
